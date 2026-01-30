@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शासकीय माध्यमिक शाला सिमरोदा - एडमिन पैनल</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Serif Devanagari', serif; background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%); color: #fff; line-height: 1.7; min-height: 100vh; }
+    
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    
+    .logo {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #ffeb3b;
+      margin-bottom: 30px;
+    }
+    
+    .logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      margin-bottom: 15px;
+    }
+    
+    .logo h2 {
+      color: #ffeb3b;
+      font-size: 20px;
+    }
+    
+    .nav-menu {
+      list-style: none;
+    }
+    
+    .nav-menu li {
+      margin-bottom: 10px;
+    }
+    
+    .nav-menu a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #fff;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-size: 16px;
+    }
+    
+    .nav-menu a:hover, .nav-menu a.active {
+      background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);
+      color: #ffeb3b;
+    }
+    
+    .nav-menu i {
+      width: 25px;
+      text-align: center;
+    }
+    
+    .logout-btn {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .logout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+    
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 30px;
+      background: #f8f9fa;
+      color: #333;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(46, 134, 193, 0.3);
+    }
+    
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ffeb3b;
+    }
+    
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    
+    /* Dashboard Cards */
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .dashboard-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      text-align: center;
+      border-top: 5px solid #2e86c1;
+    }
+    
+    .dashboard-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .dashboard-card i {
+      font-size: 40px;
+      color: #2e86c1;
+      margin-bottom: 20px;
+    }
+    
+    .dashboard-card h3 {
+      margin-bottom: 10px;
+      color: #1a5276;
+    }
+    
+    .dashboard-card p {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    .card-btn {
+      background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    
+    .card-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(46, 134, 193, 0.4);
+    }
+    
+    /* Edit Sections */
+    .edit-section {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .section-title {
+      color: #1a5276;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f1c40f;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: 'Noto Serif Devanagari', serif;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      border-color: #2e86c1;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.2);
+    }
+    
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    /* Image Upload */
+    .image-upload-container {
+      border: 2px dashed #2e86c1;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 25px;
+      background: #f8fafc;
+    }
+    
+    .upload-icon {
+      font-size: 50px;
+      color: #2e86c1;
+      margin-bottom: 20px;
+    }
+    
+    .upload-btn {
+      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .upload-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+    }
+    
+    /* Preview */
+    .image-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+    
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .preview-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .preview-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .preview-item:hover .preview-overlay {
+      opacity: 1;
+    }
+    
+    .preview-btn {
+      background: rgba(255,255,255,0.9);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    
+    .preview-btn:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+    
+    /* Save Button */
+    .save-btn {
+      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 30px auto 0;
+      transition: all 0.3s;
+    }
+    
+    .save-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    }
+    
+    /* Status Messages */
+    .status-message {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      display: none;
+    }
+    
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    /* Login Page */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 50px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    
+    .login-box h1 {
+      color: #1a237e;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    
+    .login-box p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    .login-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      color: white;
+      font-size: 40px;
+    }
+    
+    .login-btn {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 35, 126, 0.3);
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #eee;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+      padding: 15px 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    
+    .tab-btn.active {
+      color: #2e86c1;
+      border-bottom-color: #2e86c1;
+      font-weight: 600;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .photo-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    
+    .photo-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .photo-item label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 250px;
+      }
+      
+      .main-content {
+        margin-left: 250px;
+      }
+      
+      .tabs {
+        overflow-x: auto;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .admin-container {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+      }
+      
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+      
+      .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      
+      .nav-menu li {
+        margin-bottom: 0;
+      }
+      
+      .nav-menu a {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+      
+      .logout-btn {
+        position: relative;
+        bottom: auto;
+        margin-top: 20px;
+      }
+      
+      .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 30px 20px;
+      }
+      
+      .dashboard-cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .edit-section {
+        padding: 20px;
+      }
+      
+      .tab-btn {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+      
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-container">
+  <div class="login-box">
+    <div class="login-logo">
+      <i class="fas fa-school"></i>
+    </div>
+    <h1>शासकीय माध्यमिक शाला सिमरोदा</h1>
+    <p>एडमिन पैनल में लॉगिन करें</p>
+    
+    <div id="loginMessage" class="status-message"></div>
+    
+    <div class="form-group">
+      <label for="username">यूजरनेम</label>
+      <input type="text" id="username" class="form-control" placeholder="अपना यूजरनेम दर्ज करें">
+    </div>
+    
+    <div class="form-group">
+      <label for="password">पासवर्ड</label>
+      <input type="password" id="password" class="form-control" placeholder="अपना पासवर्ड दर्ज करें">
+    </div>
+    
+    <button id="loginBtn" class="login-btn">
+      <i class="fas fa-sign-in-alt"></i> लॉगिन करें
+    </button>
+    
+    <div style="margin-top: 20px; font-size: 14px; color: #666;">
+      <i class="fas fa-info-circle"></i> डिफॉल्ट यूजरनेम: admin | पासवर्ड: admin123
+    </div>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="adminDashboard" class="admin-container" style="display: none;">
+  
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <img src="https://cdn.pixabay.com/photo/2016/11/07/13/04/education-1805745_1280.png" alt="स्कूल लोगो">
+      <h2>एडमिन पैनल</h2>
+      <p style="font-size: 14px; color: #ccc;">शासकीय माध्यमिक शाला सिमरोदा</p>
+    </div>
+    
+    <ul class="nav-menu">
+      <li><a href="#dashboard" class="active" id="navDashboard"><i class="fas fa-tachometer-alt"></i> डैशबोर्ड</a></li>
+      <li><a href="#header" id="navHeader"><i class="fas fa-heading"></i> हेडर संपादन</a></li>
+      <li><a href="#hero" id="navHero"><i class="fas fa-images"></i> हीरो स्लाइडर</a></li>
+      <li><a href="#about" id="navAbout"><i class="fas fa-info-circle"></i> परिचय अनुभाग</a></li>
+      <li><a href="#achievements" id="navAchievements"><i class="fas fa-trophy"></i> उपलब्धियाँ</a></li>
+      <li><a href="#gallery" id="navGallery"><i class="fas fa-camera"></i> गैलरी प्रबंधन</a></li>
+      <li><a href="#teachers" id="navTeachers"><i class="fas fa-chalkboard-teacher"></i> शिक्षक जानकारी</a></li>
+      <li><a href="#testimonials" id="navTestimonials"><i class="fas fa-comment"></i> टेस्टीमोनियल</a></li>
+      <li><a href="#luminaries" id="navLuminaries"><i class="fas fa-star"></i> शिक्षा विभूतियाँ</a></li>
+      <li><a href="#contact" id="navContact"><i class="fas fa-address-book"></i> संपर्क विवरण</a></li>
+      <li><a href="#website" id="navWebsite"><i class="fas fa-globe"></i> वेबसाइट देखें</a></li>
+    </ul>
+    
+    <button id="logoutBtn" class="logout-btn">
+      <i class="fas fa-sign-out-alt"></i> लॉगआउट
+    </button>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="edit-section">
+      <div class="header">
+        <h1><i class="fas fa-tachometer-alt"></i> एडमिन डैशबोर्ड</h1>
+        <p>वेबसाइट सामग्री प्रबंधित करने के लिए नेविगेशन मेनू का उपयोग करें</p>
+      </div>
+      
+      <div id="statusMessage" class="status-message"></div>
+      
+      <div class="dashboard-cards">
+        <div class="dashboard-card">
+          <i class="fas fa-heading"></i>
+          <h3>हेडर संपादन</h3>
+          <p>स्कूल नाम, लोगो और नेविगेशन संपादित करें</p>
+          <button class="card-btn" onclick="showSection('header')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-images"></i>
+          <h3>हीरो स्लाइडर</h3>
+          <p>स्लाइडर इमेज और टेक्स्ट अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('hero')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-info-circle"></i>
+          <h3>परिचय अनुभाग</h3>
+          <p>दृष्टि, उद्देश्य और मिशन अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('about')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-trophy"></i>
+          <h3>उपलब्धियाँ</h3>
+          <p>आँकड़े और पुरस्कार अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('achievements')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-camera"></i>
+          <h3>गैलरी प्रबंधन</h3>
+          <p>फोटो और वीडियो गैलरी अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('gallery')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h3>शिक्षक जानकारी</h3>
+          <p>शिक्षक विवरण और इमेज अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('teachers')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-comment"></i>
+          <h3>टेस्टीमोनियल</h3>
+          <p>छात्र और अभिभावक प्रतिक्रिया अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('testimonials')">संपादित करें</button>
+        </div>
+        
+        <div class="dashboard-card">
+          <i class="fas fa-star"></i>
+          <h3>शिक्षा विभूतियाँ</h3>
+          <p>महान शिक्षाविदों की जानकारी अपडेट करें</p>
+          <button class="card-btn" onclick="showSection('luminaries')">संपादित करें</button>
+        </div>
+      </div>
+      
+      <div class="edit-section">
+        <div class="section-title">
+          <i class="fas fa-database"></i>
+          <h3>वेबसाइट डेटा प्रबंधन</h3>
+        </div>
+        
+        <div class="form-group">
+          <label>वेबसाइट डेटा बैकअप</label>
+          <div style="display: flex; gap: 15px; margin-top: 10px;">
+            <button id="exportData" class="card-btn">
+              <i class="fas fa-download"></i> डेटा एक्सपोर्ट करें
+            </button>
+            <button id="importData" class="card-btn" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+              <i class="fas fa-upload"></i> डेटा इम्पोर्ट करें
+            </button>
+            <input type="file" id="importFile" style="display: none;" accept=".json">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>डेटा रीसेट</label>
+          <p style="color: #666; font-size: 14px; margin-top: 5px;">सावधान: यह क्रिया डेटा को डिफॉल्ट पर रीसेट कर देगी</p>
+          <button id="resetData" class="card-btn" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); margin-top: 10px;">
+            <i class="fas fa-redo"></i> डेटा रीसेट करें
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Header Edit Section -->
+    <div id="headerSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-heading"></i>
+        <h3>हेडर और नेविगेशन संपादन</h3>
+      </div>
+      
+      <div class="form-group">
+        <label>स्कूल का नाम</label>
+        <input type="text" id="schoolName" class="form-control" placeholder="स्कूल का नाम दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>स्कूल लोगो URL</label>
+        <input type="text" id="schoolLogo" class="form-control" placeholder="लोगो इमेज URL दर्ज करें">
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">
+          <i class="fas fa-info-circle"></i> टिप: आप किसी भी इमेज का URL यहाँ पेस्ट कर सकते हैं
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>नेविगेशन लिंक्स</label>
+        <div id="navLinksContainer">
+          <!-- Navigation links will be added here dynamically -->
+        </div>
+        <button id="addNavLink" class="card-btn" style="margin-top: 10px;">
+          <i class="fas fa-plus"></i> नया लिंक जोड़ें
+        </button>
+      </div>
+      
+      <button id="saveHeader" class="save-btn">
+        <i class="fas fa-save"></i> हेडर सेव करें
+      </button>
+    </div>
+    
+    <!-- Hero Slider Section -->
+    <div id="heroSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-images"></i>
+        <h3>हीरो स्लाइडर प्रबंधन</h3>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="slide1">स्लाइड 1</button>
+        <button class="tab-btn" data-tab="slide2">स्लाइड 2</button>
+        <button class="tab-btn" data-tab="slide3">स्लाइड 3</button>
+      </div>
+      
+      <div id="slide1" class="tab-content active">
+        <div class="form-group">
+          <label>स्लाइड इमेज URL</label>
+          <input type="text" id="slide1Image" class="form-control" placeholder="इमेज URL दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड टाइटल</label>
+          <input type="text" id="slide1Title" class="form-control" placeholder="स्लाइड टाइटल दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड विवरण</label>
+          <textarea id="slide1Desc" class="form-control" placeholder="स्लाइड विवरण दर्ज करें"></textarea>
+        </div>
+      </div>
+      
+      <div id="slide2" class="tab-content">
+        <div class="form-group">
+          <label>स्लाइड इमेज URL</label>
+          <input type="text" id="slide2Image" class="form-control" placeholder="इमेज URL दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड टाइटल</label>
+          <input type="text" id="slide2Title" class="form-control" placeholder="स्लाइड टाइटल दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड विवरण</label>
+          <textarea id="slide2Desc" class="form-control" placeholder="स्लाइड विवरण दर्ज करें"></textarea>
+        </div>
+      </div>
+      
+      <div id="slide3" class="tab-content">
+        <div class="form-group">
+          <label>स्लाइड इमेज URL</label>
+          <input type="text" id="slide3Image" class="form-control" placeholder="इमेज URL दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड टाइटल</label>
+          <input type="text" id="slide3Title" class="form-control" placeholder="स्लाइड टाइटल दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>स्लाइड विवरण</label>
+          <textarea id="slide3Desc" class="form-control" placeholder="स्लाइड विवरण दर्ज करें"></textarea>
+        </div>
+      </div>
+      
+      <button id="saveHero" class="save-btn">
+        <i class="fas fa-save"></i> स्लाइडर सेव करें
+      </button>
+    </div>
+    
+    <!-- About Section -->
+    <div id="aboutSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-info-circle"></i>
+        <h3>परिचय अनुभाग संपादन</h3>
+      </div>
+      
+      <div class="form-group">
+        <label>दृष्टि (Vision)</label>
+        <textarea id="visionText" class="form-control" placeholder="स्कूल की दृष्टि दर्ज करें"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label>उद्देश्य (Objective)</label>
+        <textarea id="objectiveText" class="form-control" placeholder="स्कूल का उद्देश्य दर्ज करें"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label>मिशन (Mission)</label>
+        <textarea id="missionText" class="form-control" placeholder="स्कूल का मिशन दर्ज करें"></textarea>
+      </div>
+      
+      <button id="saveAbout" class="save-btn">
+        <i class="fas fa-save"></i> परिचय सेव करें
+      </button>
+    </div>
+    
+    <!-- Achievements Section -->
+    <div id="achievementsSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-trophy"></i>
+        <h3>उपलब्धियाँ संपादन</h3>
+      </div>
+      
+      <div class="form-group">
+        <label>कुल विद्यार्थी संख्या</label>
+        <input type="number" id="totalStudents" class="form-control" placeholder="विद्यार्थी संख्या दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>उत्कृष्ट परिणाम (%)</label>
+        <input type="number" id="excellentResults" class="form-control" placeholder="परिणाम प्रतिशत दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>पुरस्कार संख्या</label>
+        <input type="number" id="totalAwards" class="form-control" placeholder="पुरस्कार संख्या दर्ज करें">
+      </div>
+      
+      <button id="saveAchievements" class="save-btn">
+        <i class="fas fa-save"></i> उपलब्धियाँ सेव करें
+      </button>
+    </div>
+    
+    <!-- Gallery Section -->
+    <div id="gallerySection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-camera"></i>
+        <h3>गैलरी प्रबंधन</h3>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="photoGallery">फोटो गैलरी</button>
+        <button class="tab-btn" data-tab="videoGallery">वीडियो गैलरी</button>
+      </div>
+      
+      <div id="photoGallery" class="tab-content active">
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h4>फोटो अपलोड करें</h4>
+          <p>आप यहाँ फोटो का URL दर्ज कर सकते हैं या कंप्यूटर से इमेज चुन सकते हैं</p>
+          <input type="text" id="photoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addPhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadPhoto" class="upload-btn" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+              <i class="fas fa-upload"></i> इमेज अपलोड करें
+            </button>
+            <input type="file" id="photoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>फोटो कैप्शन</label>
+          <input type="text" id="photoCaption" class="form-control" placeholder="फोटो के लिए कैप्शन दर्ज करें">
+        </div>
+        
+        <div class="image-preview" id="photoPreview">
+          <!-- Photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="videoGallery" class="tab-content">
+        <div class="form-group">
+          <label>वीडियो 1 YouTube URL</label>
+          <input type="text" id="video1Url" class="form-control" placeholder="YouTube वीडियो URL दर्ज करें">
+          <input type="text" id="video1Title" class="form-control" placeholder="वीडियो टाइटल दर्ज करें" style="margin-top: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label>वीडियो 2 YouTube URL</label>
+          <input type="text" id="video2Url" class="form-control" placeholder="YouTube वीडियो URL दर्ज करें">
+          <input type="text" id="video2Title" class="form-control" placeholder="वीडियो टाइटल दर्ज करें" style="margin-top: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label>वीडियो 3 YouTube URL</label>
+          <input type="text" id="video3Url" class="form-control" placeholder="YouTube वीडियो URL दर्ज करें">
+          <input type="text" id="video3Title" class="form-control" placeholder="वीडियो टाइटल दर्ज करें" style="margin-top: 10px;">
+        </div>
+      </div>
+      
+      <button id="saveGallery" class="save-btn">
+        <i class="fas fa-save"></i> गैलरी सेव करें
+      </button>
+    </div>
+    
+    <!-- Teachers Section - Updated with Profile Photos -->
+    <div id="teachersSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <h3>शिक्षक जानकारी एवं प्रोफाइल फोटो संपादन</h3>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="teacher1">शिक्षक 1</button>
+        <button class="tab-btn" data-tab="teacher2">शिक्षक 2</button>
+        <button class="tab-btn" data-tab="teacher3">शिक्षक 3</button>
+      </div>
+      
+      <div id="teacher1" class="tab-content active">
+        <div class="form-group">
+          <label>शिक्षक का नाम</label>
+          <input type="text" id="teacher1Name" class="form-control" placeholder="शिक्षक का नाम दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक का पद</label>
+          <input type="text" id="teacher1Position" class="form-control" placeholder="शिक्षक का पद दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक योग्यता</label>
+          <input type="text" id="teacher1Qualification" class="form-control" placeholder="शिक्षक योग्यता दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक विवरण</label>
+          <textarea id="teacher1Description" class="form-control" placeholder="शिक्षक विवरण दर्ज करें"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक ईमेल</label>
+          <input type="email" id="teacher1Email" class="form-control" placeholder="शिक्षक ईमेल दर्ज करें">
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>शिक्षक प्रोफाइल फोटो</h4>
+          <p>शिक्षक का प्रोफाइल फोटो अपलोड करें</p>
+          <input type="text" id="teacher1PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addTeacher1PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadTeacher1Photo" class="upload-btn" style="background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="teacher1PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="teacher1PhotoPreview">
+          <!-- Teacher photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="teacher2" class="tab-content">
+        <div class="form-group">
+          <label>शिक्षक का नाम</label>
+          <input type="text" id="teacher2Name" class="form-control" placeholder="शिक्षक का नाम दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक का पद</label>
+          <input type="text" id="teacher2Position" class="form-control" placeholder="शिक्षक का पद दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक योग्यता</label>
+          <input type="text" id="teacher2Qualification" class="form-control" placeholder="शिक्षक योग्यता दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक विवरण</label>
+          <textarea id="teacher2Description" class="form-control" placeholder="शिक्षक विवरण दर्ज करें"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक ईमेल</label>
+          <input type="email" id="teacher2Email" class="form-control" placeholder="शिक्षक ईमेल दर्ज करें">
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>शिक्षक प्रोफाइल फोटो</h4>
+          <p>शिक्षक का प्रोफाइल फोटो अपलोड करें</p>
+          <input type="text" id="teacher2PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addTeacher2PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadTeacher2Photo" class="upload-btn" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="teacher2PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="teacher2PhotoPreview">
+          <!-- Teacher photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="teacher3" class="tab-content">
+        <div class="form-group">
+          <label>शिक्षक का नाम</label>
+          <input type="text" id="teacher3Name" class="form-control" placeholder="शिक्षक का नाम दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक का पद</label>
+          <input type="text" id="teacher3Position" class="form-control" placeholder="शिक्षक का पद दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक योग्यता</label>
+          <input type="text" id="teacher3Qualification" class="form-control" placeholder="शिक्षक योग्यता दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक विवरण</label>
+          <textarea id="teacher3Description" class="form-control" placeholder="शिक्षक विवरण दर्ज करें"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>शिक्षक ईमेल</label>
+          <input type="email" id="teacher3Email" class="form-control" placeholder="शिक्षक ईमेल दर्ज करें">
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h4>शिक्षक प्रोफाइल फोटो</h4>
+          <p>शिक्षक का प्रोफाइल फोटो अपलोड करें</p>
+          <input type="text" id="teacher3PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addTeacher3PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadTeacher3Photo" class="upload-btn" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="teacher3PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="teacher3PhotoPreview">
+          <!-- Teacher photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <button id="saveTeachers" class="save-btn">
+        <i class="fas fa-save"></i> शिक्षक जानकारी सेव करें
+      </button>
+    </div>
+    
+    <!-- Testimonials Section - New -->
+    <div id="testimonialsSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-comment"></i>
+        <h3>छात्र एवं अभिभावक प्रतिक्रिया संपादन</h3>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="testimonial1">टेस्टीमोनियल 1</button>
+        <button class="tab-btn" data-tab="testimonial2">टेस्टीमोनियल 2</button>
+      </div>
+      
+      <div id="testimonial1" class="tab-content active">
+        <div class="form-group">
+          <label>टेस्टीमोनियल टेक्स्ट</label>
+          <textarea id="testimonial1Text" class="form-control" placeholder="टेस्टीमोनियल टेक्स्ट दर्ज करें" rows="4"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>अभिभावक/छात्र का नाम</label>
+          <input type="text" id="testimonial1Name" class="form-control" placeholder="नाम दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>पद/संबंध</label>
+          <input type="text" id="testimonial1Role" class="form-control" placeholder="पद/संबंध दर्ज करें">
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-friends"></i>
+          </div>
+          <h4>अभिभावक/छात्र फोटो</h4>
+          <p>अभिभावक/छात्र का फोटो अपलोड करें</p>
+          <input type="text" id="testimonial1PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addTestimonial1PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadTestimonial1Photo" class="upload-btn" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="testimonial1PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="testimonial1PhotoPreview">
+          <!-- Testimonial photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="testimonial2" class="tab-content">
+        <div class="form-group">
+          <label>टेस्टीमोनियल टेक्स्ट</label>
+          <textarea id="testimonial2Text" class="form-control" placeholder="टेस्टीमोनियल टेक्स्ट दर्ज करें" rows="4"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>अभिभावक/छात्र का नाम</label>
+          <input type="text" id="testimonial2Name" class="form-control" placeholder="नाम दर्ज करें">
+        </div>
+        
+        <div class="form-group">
+          <label>पद/संबंध</label>
+          <input type="text" id="testimonial2Role" class="form-control" placeholder="पद/संबंध दर्ज करें">
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-friends"></i>
+          </div>
+          <h4>अभिभावक/छात्र फोटो</h4>
+          <p>अभिभावक/छात्र का फोटो अपलोड करें</p>
+          <input type="text" id="testimonial2PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addTestimonial2PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadTestimonial2Photo" class="upload-btn" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="testimonial2PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="testimonial2PhotoPreview">
+          <!-- Testimonial photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <button id="saveTestimonials" class="save-btn">
+        <i class="fas fa-save"></i> टेस्टीमोनियल सेव करें
+      </button>
+    </div>
+    
+    <!-- Education Luminaries Section - New -->
+    <div id="luminariesSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-star"></i>
+        <h3>शिक्षा विभूतियों के फोटो एवं विचार संपादन</h3>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="luminary1">मुकेश चौहान</button>
+        <button class="tab-btn" data-tab="luminary2">स्वामी विवेकानंद</button>
+        <button class="tab-btn" data-tab="luminary3">सावित्रीबाई फुले</button>
+        <button class="tab-btn" data-tab="luminary4">नरेंद्र मोदी</button>
+        <button class="tab-btn" data-tab="luminary5">डॉ. ए.पी.जे. कलाम</button>
+      </div>
+      
+      <div id="luminary1" class="tab-content active">
+        <div class="form-group">
+          <label>नाम</label>
+          <input type="text" id="luminary1Name" class="form-control" value="प्रधानाध्यापक श्री मुकेश चौहान" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>पद/योगदान</label>
+          <input type="text" id="luminary1Role" class="form-control" value="प्रधानाध्यापक" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>प्रेरणादायक विचार</label>
+          <textarea id="luminary1Quote" class="form-control" placeholder="प्रेरणादायक विचार दर्ज करें" rows="3"></textarea>
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h4>प्रधानाध्यापक फोटो</h4>
+          <p>प्रधानाध्यापक का फोटो अपलोड करें</p>
+          <input type="text" id="luminary1PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addLuminary1PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadLuminary1Photo" class="upload-btn" style="background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="luminary1PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>सोशल मीडिया लिंक्स</label>
+          <div class="photo-grid">
+            <div class="photo-item">
+              <label>Facebook URL</label>
+              <input type="text" id="luminary1Facebook" class="form-control" placeholder="Facebook प्रोफाइल URL">
+            </div>
+            <div class="photo-item">
+              <label>Twitter URL</label>
+              <input type="text" id="luminary1Twitter" class="form-control" placeholder="Twitter प्रोफाइल URL">
+            </div>
+            <div class="photo-item">
+              <label>WhatsApp</label>
+              <input type="text" id="luminary1WhatsApp" class="form-control" placeholder="WhatsApp लिंक">
+            </div>
+            <div class="photo-item">
+              <label>Instagram URL</label>
+              <input type="text" id="luminary1Instagram" class="form-control" placeholder="Instagram प्रोफाइल URL">
+            </div>
+          </div>
+        </div>
+        
+        <div class="image-preview" id="luminary1PhotoPreview">
+          <!-- Luminary photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="luminary2" class="tab-content">
+        <div class="form-group">
+          <label>नाम</label>
+          <input type="text" id="luminary2Name" class="form-control" value="स्वामी विवेकानंद" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>पद/योगदान</label>
+          <input type="text" id="luminary2Role" class="form-control" value="संत-दार्शनिक" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>प्रेरणादायक विचार</label>
+          <textarea id="luminary2Quote" class="form-control" placeholder="प्रेरणादायक विचार दर्ज करें" rows="3"></textarea>
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h4>स्वामी विवेकानंद फोटो</h4>
+          <p>स्वामी विवेकानंद का फोटो अपलोड करें</p>
+          <input type="text" id="luminary2PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addLuminary2PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadLuminary2Photo" class="upload-btn" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="luminary2PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="luminary2PhotoPreview">
+          <!-- Luminary photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="luminary3" class="tab-content">
+        <div class="form-group">
+          <label>नाम</label>
+          <input type="text" id="luminary3Name" class="form-control" value="सावित्रीबाई फुले" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>पद/योगदान</label>
+          <input type="text" id="luminary3Role" class="form-control" value="शिक्षा अग्रदूत" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>प्रेरणादायक विचार</label>
+          <textarea id="luminary3Quote" class="form-control" placeholder="प्रेरणादायक विचार दर्ज करें" rows="3"></textarea>
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-female"></i>
+          </div>
+          <h4>सावित्रीबाई फुले फोटो</h4>
+          <p>सावित्रीबाई फुले का फोटो अपलोड करें</p>
+          <input type="text" id="luminary3PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addLuminary3PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadLuminary3Photo" class="upload-btn" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="luminary3PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="luminary3PhotoPreview">
+          <!-- Luminary photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="luminary4" class="tab-content">
+        <div class="form-group">
+          <label>नाम</label>
+          <input type="text" id="luminary4Name" class="form-control" value="श्री नरेंद्र मोदी" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>पद/योगदान</label>
+          <input type="text" id="luminary4Role" class="form-control" value="प्रधानमंत्री" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>प्रेरणादायक विचार</label>
+          <textarea id="luminary4Quote" class="form-control" placeholder="प्रेरणादायक विचार दर्ज करें" rows="3"></textarea>
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-flag"></i>
+          </div>
+          <h4>प्रधानमंत्री फोटो</h4>
+          <p>प्रधानमंत्री का फोटो अपलोड करें</p>
+          <input type="text" id="luminary4PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addLuminary4PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadLuminary4Photo" class="upload-btn" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="luminary4PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="luminary4PhotoPreview">
+          <!-- Luminary photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <div id="luminary5" class="tab-content">
+        <div class="form-group">
+          <label>नाम</label>
+          <input type="text" id="luminary5Name" class="form-control" value="डॉ. ए.पी.जे. अब्दुल कलाम" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>पद/योगदान</label>
+          <input type="text" id="luminary5Role" class="form-control" value="मिसाइल मैन" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>प्रेरणादायक विचार</label>
+          <textarea id="luminary5Quote" class="form-control" placeholder="प्रेरणादायक विचार दर्ज करें" rows="3"></textarea>
+        </div>
+        
+        <div class="image-upload-container">
+          <div class="upload-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h4>डॉ. कलाम फोटो</h4>
+          <p>डॉ. कलाम का फोटो अपलोड करें</p>
+          <input type="text" id="luminary5PhotoUrl" class="form-control" placeholder="फोटो URL दर्ज करें" style="margin: 20px 0;">
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="addLuminary5PhotoUrl" class="upload-btn">
+              <i class="fas fa-link"></i> URL से जोड़ें
+            </button>
+            <button id="uploadLuminary5Photo" class="upload-btn" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+              <i class="fas fa-upload"></i> फोटो अपलोड करें
+            </button>
+            <input type="file" id="luminary5PhotoFile" style="display: none;" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="image-preview" id="luminary5PhotoPreview">
+          <!-- Luminary photo preview will be added here dynamically -->
+        </div>
+      </div>
+      
+      <button id="saveLuminaries" class="save-btn">
+        <i class="fas fa-save"></i> शिक्षा विभूतियाँ सेव करें
+      </button>
+    </div>
+    
+    <!-- Contact Section -->
+    <div id="contactSection" class="edit-section" style="display: none;">
+      <div class="section-title">
+        <i class="fas fa-address-book"></i>
+        <h3>संपर्क विवरण संपादन</h3>
+      </div>
+      
+      <div class="form-group">
+        <label>स्कूल का पूरा पता</label>
+        <textarea id="schoolAddress" class="form-control" placeholder="स्कूल का पूरा पता दर्ज करें"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label>फोन नंबर</label>
+        <input type="text" id="schoolPhone" class="form-control" placeholder="फोन नंबर दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>ईमेल पता</label>
+        <input type="email" id="schoolEmail" class="form-control" placeholder="ईमेल पता दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>कार्य समय</label>
+        <input type="text" id="schoolTimings" class="form-control" placeholder="कार्य समय दर्ज करें">
+      </div>
+      
+      <div class="form-group">
+        <label>Google Maps Embed Code</label>
+        <textarea id="schoolMap" class="form-control" placeholder="Google Maps Embed Code दर्ज करें"></textarea>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">
+          <i class="fas fa-info-circle"></i> टिप: Google Maps से embed code प्राप्त करें
+        </div>
+      </div>
+      
+      <button id="saveContact" class="save-btn">
+        <i class="fas fa-save"></i> संपर्क विवरण सेव करें
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA MANAGEMENT ====================
+
+// Default website data structure with new sections
+const defaultWebsiteData = {
+  // Header Data
+  schoolName: "शासकीय माध्यमिक शाला सिमरोदा",
+  schoolLogo: "https://cdn.pixabay.com/photo/2016/11/07/13/04/education-1805745_1280.png",
+  navLinks: [
+    { text: "परिचय", icon: "fas fa-info-circle", href: "#about" },
+    { text: "उपलब्धियां", icon: "fas fa-trophy", href: "#achievements" },
+    { text: "हमारे Apps", icon: "fas fa-mobile-alt", href: "#apps" },
+    { text: "गैलरी", icon: "fas fa-images", href: "#gallery" },
+    { text: "संपर्क", icon: "fas fa-phone-alt", href: "#contact" }
+  ],
+  
+  // Hero Slider Data
+  heroSlides: [
+    {
+      image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      title: "शिक्षा, अनुशासन, संस्कार",
+      description: "उत्कृष्ट शिक्षा के साथ संपूर्ण व्यक्तित्व का निर्माण"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      title: "नवाचारी शिक्षा",
+      description: "तकनीक के साथ आधुनिक शिक्षा"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      title: "सर्वांगीण विकास",
+      description: "शैक्षणिक और सह-शैक्षणिक गतिविधियों का समन्वय"
+    }
+  ],
+  
+  // About Section Data
+  aboutSection: {
+    vision: "ऐसा शिक्षण वातावरण तैयार करना जहाँ विद्यार्थी आनंदपूर्वक सीखें, नवाचार करें और समाज के लिए उपयोगी नागरिक बनें।",
+    objective: "हर बच्चे को गुणवत्तापूर्ण शिक्षा, डिजिटल साक्षरता, एवं जीवन कौशल प्रदान कर उन्हें आत्मनिर्भर बनाना।",
+    mission: "तकनीक-संपन्न, रोजगारोन्मुख एवं मूल्यपरक शिक्षा के माध्यम से भविष्य के नेतृत्वकर्ताओं का निर्माण।"
+  },
+  
+  // Achievements Data
+  achievements: {
+    totalStudents: 75,
+    excellentResults: 99,
+    totalAwards: 5
+  },
+  
+  // Gallery Data
+  gallery: {
+    photos: [
+      { url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80", caption: "कक्षा शिक्षण" },
+      { url: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=1000&q=80", caption: "विज्ञान प्रयोगशाला" },
+      { url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80", caption: "खेल प्रतियोगिता" }
+    ],
+    videos: [
+      { url: "https://www.youtube.com/embed/SkFkMbRlHOY", title: "शैक्षणिक भ्रमण – 22 दिसंबर 2024" },
+      { url: "https://www.youtube.com/embed/qv42Fo6xMmo", title: "अपने बच्चों की तुलना कभी न करें" },
+      { url: "https://www.youtube.com/embed/R9BMUpLGtfA", title: "रायसेन का भोजपुर मंदिर" }
+    ]
+  },
+  
+  // Teachers Data (with profile photos)
+  teachers: [
+    {
+      name: "प्रधानाध्यापक श्री मुकेश चौहान",
+      position: "प्रधानाध्यापक",
+      qualification: "एमए भूगोल, B.Ed",
+      description: "सामाजिक विज्ञान, डिजिटल नवाचार, ICT शिक्षक",
+      email: "mukeshchouhangmssimroda@gmail.com",
+      photo: "https://drive.google.com/file/d/1cprGMOf0ij-d7QI7IMZ3wYWbFyieMVJCJQ/view?usp=drivesdk"
+    },
+    {
+      name: "श्री लक्ष्मीनारायण मेहरा",
+      position: "शिक्षक",
+      qualification: "एमएससी गणित, B.Ed",
+      description: "गणित / विज्ञान शिक्षक",
+      email: "lnmehragmssimroda@gmail.com",
+      photo: "https://via.placeholder.com/150/f39c12/ffffff?text=L"
+    },
+    {
+      name: "श्री भगवान सिंह अहिरवार",
+      position: "शिक्षक",
+      qualification: "एमए इंग्लिश, B.Ed",
+      description: "अंग्रेजी और हिंदी भाषा शिक्षक",
+      email: "bsahirwargmssimroda@gmail.com",
+      photo: "https://via.placeholder.com/150/2ecc71/ffffff?text=B"
+    }
+  ],
+  
+  // Testimonials Data (NEW)
+  testimonials: [
+    {
+      text: "इस विद्यालय ने मेरे बच्चे को न केवल शैक्षणिक रूप से बल्कि संस्कारों और अनुशासन में भी पूर्ण बनाया है। शिक्षकों का समर्पण सराहनीय है।",
+      name: "श्रीमती सपना मीना",
+      role: "अभिभावक",
+      photo: "https://randomuser.me/api/portraits/women/32.jpg"
+    },
+    {
+      text: "डिजिटल शिक्षा और आधुनिक सुविधाओं के साथ पारंपरिक मूल्यों का संतुलन इस विद्यालय की विशेषता है। मेरी बेटी यहाँ पढ़कर बहुत आत्मविश्वासी बनी है।",
+      name: "श्री रघुवीर चोरसिया",
+      role: "अभिभावक",
+      photo: "https://randomuser.me/api/portraits/men/54.jpg"
+    }
+  ],
+  
+  // Education Luminaries Data (NEW)
+  luminaries: [
+    {
+      name: "प्रधानाध्यापक श्री मुकेश चौहान",
+      role: "प्रधानाध्यापक",
+      quote: "कमजोर होते हैं वो लोग जो शिकवा किया करते हैं । उगने वाले तो पत्थर का सीना चीर कर भी उगा करते हैं ॥",
+      photo: "https://drive.google.com/file/d/1cprGMOf0ij-d7QI7IMZ3wYWbFyieMVJCJQ/view?usp=drivesdk",
+      socialLinks: {
+        facebook: "https://www.facebook.com/share/1aL6DMRmvs/",
+        twitter: "https://x.com/MukeshChouhan_",
+        whatsapp: "https://wa.me/qr/GN2PB2LSKYYDD1",
+        instagram: "https://www.instagram.com/mukeshchouhan015?igsh=MW5nZ2Q2ZnRwb2F0dw=="
+      }
+    },
+    {
+      name: "स्वामी विवेकानंद",
+      role: "संत-दार्शनिक",
+      quote: "उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Swami_Vivekananda_1893_Chicago_Pose_color.png/500px-Swami_Vivekananda_1893_Chicago_Pose_color.png"
+    },
+    {
+      name: "सावित्रीबाई फुले",
+      role: "शिक्षा अग्रदूत",
+      quote: "शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया बदल सकते हैं।",
+      photo: "https://www.mpsctoday.com/wp-content/uploads/2023/03/Savitribai-Phule.jpg"
+    },
+    {
+      name: "श्री नरेंद्र मोदी",
+      role: "प्रधानमंत्री",
+      quote: "डिजिटल इंडिया, स्किल इंडिया और मेक इन इंडिया - यही है नए भारत की नींव।",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Official_Photograph_of_Prime_Minister_Narendra_Modi_Portrait.png/500px-Official_Photograph_of_Prime_Minister_Narendra_Modi_Portrait.png"
+    },
+    {
+      name: "डॉ. ए.पी.जे. अब्दुल कलाम",
+      role: "मिसाइल मैन",
+      quote: "सपने वो नहीं जो हम सोते समय देखते हैं, सपने वो हैं जो हमें सोने नहीं देते।",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/500px-A._P._J._Abdul_Kalam.jpg"
+    }
+  ],
+  
+  // Contact Data
+  contact: {
+    address: "सिमरोदा, जिला – रायसेन, मध्य प्रदेश",
+    phone: "9755647648",
+    email: "gmssimroda@gmail.com",
+    timings: "सोम–शनि | 10:30 AM – 4:30 PM",
+    mapEmbed: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117763.61314234722!2d75.72774439123228!3d22.724204431290155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd4f8c2a7d7f%3A0x5d387c3c1c1c1c1c!2sSimroda%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1649071877662!5m2!1sen!2sin" width="100%" height="200" style="border:0;border-radius:14px" loading="lazy" allowfullscreen></iframe>'
+  }
+};
+
+// Load website data from localStorage or use default
+let websiteData = JSON.parse(localStorage.getItem('schoolWebsiteData')) || defaultWebsiteData;
+
+// Save website data to localStorage
+function saveWebsiteData() {
+  localStorage.setItem('schoolWebsiteData', JSON.stringify(websiteData));
+  showStatus('डेटा सफलतापूर्वक सेव किया गया!', 'success');
+  
+  // Update the main website if it's open
+  updateMainWebsite();
+}
+
+// Update main website with new data
+function updateMainWebsite() {
+  console.log('Website data updated. Main website will reflect changes on next load.');
+}
+
+// Export website data
+function exportWebsiteData() {
+  const dataStr = JSON.stringify(websiteData, null, 2);
+  const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+  
+  const exportFileDefaultName = 'school-website-data.json';
+  
+  const linkElement = document.createElement('a');
+  linkElement.setAttribute('href', dataUri);
+  linkElement.setAttribute('download', exportFileDefaultName);
+  linkElement.click();
+  
+  showStatus('डेटा सफलतापूर्वक एक्सपोर्ट किया गया!', 'success');
+}
+
+// Import website data
+function importWebsiteData(file) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importedData = JSON.parse(e.target.result);
+      websiteData = importedData;
+      saveWebsiteData();
+      loadDataToForms();
+      showStatus('डेटा सफलतापूर्वक इम्पोर्ट किया गया!', 'success');
+    } catch (error) {
+      showStatus('डेटा इम्पोर्ट करने में त्रुटि! कृपया वैध JSON फ़ाइल चुनें।', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Reset website data to default
+function resetWebsiteData() {
+  if (confirm('क्या आप वाकई डेटा को डिफॉल्ट पर रीसेट करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।')) {
+    websiteData = JSON.parse(JSON.stringify(defaultWebsiteData));
+    saveWebsiteData();
+    loadDataToForms();
+    showStatus('डेटा डिफॉल्ट पर सफलतापूर्वक रीसेट किया गया!', 'success');
+  }
+}
+
+// ==================== ADMIN PANEL FUNCTIONS ====================
+
+// Show status message
+function showStatus(message, type = 'success') {
+  const statusElement = document.getElementById('statusMessage');
+  statusElement.textContent = message;
+  statusElement.className = `status-message status-${type}`;
+  statusElement.style.display = 'block';
+  
+  setTimeout(() => {
+    statusElement.style.display = 'none';
+  }, 5000);
+}
+
+// Show login message
+function showLoginMessage(message, type = 'error') {
+  const loginMessageElement = document.getElementById('loginMessage');
+  loginMessageElement.textContent = message;
+  loginMessageElement.className = `status-message status-${type}`;
+  loginMessageElement.style.display = 'block';
+  
+  setTimeout(() => {
+    loginMessageElement.style.display = 'none';
+  }, 5000);
+}
+
+// Show section
+function showSection(sectionId) {
+  // Hide all sections
+  document.querySelectorAll('.edit-section').forEach(section => {
+    section.style.display = 'none';
+  });
+  
+  // Show selected section
+  document.getElementById(`${sectionId}Section`).style.display = 'block';
+  
+  // Update active nav link
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.classList.remove('active');
+  });
+  document.getElementById(`nav${sectionId.charAt(0).toUpperCase() + sectionId.slice(1)}`).classList.add('active');
+}
+
+// Load data to forms
+function loadDataToForms() {
+  // Load header data
+  document.getElementById('schoolName').value = websiteData.schoolName;
+  document.getElementById('schoolLogo').value = websiteData.schoolLogo;
+  
+  // Load navigation links
+  const navLinksContainer = document.getElementById('navLinksContainer');
+  navLinksContainer.innerHTML = '';
+  websiteData.navLinks.forEach((link, index) => {
+    const linkHtml = `
+      <div class="nav-link-item" style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+        <input type="text" class="form-control nav-link-text" placeholder="लिंक टेक्स्ट" value="${link.text}" data-index="${index}">
+        <input type="text" class="form-control nav-link-icon" placeholder="आइकन कोड" value="${link.icon}" data-index="${index}">
+        <input type="text" class="form-control nav-link-href" placeholder="लिंक URL" value="${link.href}" data-index="${index}">
+        <button type="button" class="preview-btn remove-nav-link" data-index="${index}" style="background: #e74c3c; color: white;">×</button>
+      </div>
+    `;
+    navLinksContainer.innerHTML += linkHtml;
+  });
+  
+  // Load hero slider data
+  document.getElementById('slide1Image').value = websiteData.heroSlides[0].image;
+  document.getElementById('slide1Title').value = websiteData.heroSlides[0].title;
+  document.getElementById('slide1Desc').value = websiteData.heroSlides[0].description;
+  
+  document.getElementById('slide2Image').value = websiteData.heroSlides[1].image;
+  document.getElementById('slide2Title').value = websiteData.heroSlides[1].title;
+  document.getElementById('slide2Desc').value = websiteData.heroSlides[1].description;
+  
+  document.getElementById('slide3Image').value = websiteData.heroSlides[2].image;
+  document.getElementById('slide3Title').value = websiteData.heroSlides[2].title;
+  document.getElementById('slide3Desc').value = websiteData.heroSlides[2].description;
+  
+  // Load about section data
+  document.getElementById('visionText').value = websiteData.aboutSection.vision;
+  document.getElementById('objectiveText').value = websiteData.aboutSection.objective;
+  document.getElementById('missionText').value = websiteData.aboutSection.mission;
+  
+  // Load achievements data
+  document.getElementById('totalStudents').value = websiteData.achievements.totalStudents;
+  document.getElementById('excellentResults').value = websiteData.achievements.excellentResults;
+  document.getElementById('totalAwards').value = websiteData.achievements.totalAwards;
+  
+  // Load gallery data
+  // Photos
+  const photoPreview = document.getElementById('photoPreview');
+  photoPreview.innerHTML = '';
+  websiteData.gallery.photos.forEach((photo, index) => {
+    const photoHtml = `
+      <div class="preview-item">
+        <img src="${photo.url}" alt="${photo.caption}">
+        <div class="preview-overlay">
+          <button class="preview-btn edit-photo" data-index="${index}"><i class="fas fa-edit"></i></button>
+          <button class="preview-btn remove-photo" data-index="${index}"><i class="fas fa-trash"></i></button>
+        </div>
+        <div style="padding: 8px; font-size: 12px; text-align: center;">${photo.caption}</div>
+      </div>
+    `;
+    photoPreview.innerHTML += photoHtml;
+  });
+  
+  // Videos
+  document.getElementById('video1Url').value = websiteData.gallery.videos[0].url;
+  document.getElementById('video1Title').value = websiteData.gallery.videos[0].title;
+  
+  document.getElementById('video2Url').value = websiteData.gallery.videos[1].url;
+  document.getElementById('video2Title').value = websiteData.gallery.videos[1].title;
+  
+  document.getElementById('video3Url').value = websiteData.gallery.videos[2].url;
+  document.getElementById('video3Title').value = websiteData.gallery.videos[2].title;
+  
+  // Load teachers data
+  document.getElementById('teacher1Name').value = websiteData.teachers[0].name;
+  document.getElementById('teacher1Position').value = websiteData.teachers[0].position;
+  document.getElementById('teacher1Qualification').value = websiteData.teachers[0].qualification;
+  document.getElementById('teacher1Description').value = websiteData.teachers[0].description;
+  document.getElementById('teacher1Email').value = websiteData.teachers[0].email;
+  document.getElementById('teacher1PhotoUrl').value = websiteData.teachers[0].photo;
+  
+  // Load teacher 1 photo preview
+  const teacher1PhotoPreview = document.getElementById('teacher1PhotoPreview');
+  teacher1PhotoPreview.innerHTML = '';
+  if (websiteData.teachers[0].photo) {
+    teacher1PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.teachers[0].photo}" alt="शिक्षक 1 फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-teacher-photo" data-index="0"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('teacher2Name').value = websiteData.teachers[1].name;
+  document.getElementById('teacher2Position').value = websiteData.teachers[1].position;
+  document.getElementById('teacher2Qualification').value = websiteData.teachers[1].qualification;
+  document.getElementById('teacher2Description').value = websiteData.teachers[1].description;
+  document.getElementById('teacher2Email').value = websiteData.teachers[1].email;
+  document.getElementById('teacher2PhotoUrl').value = websiteData.teachers[1].photo;
+  
+  // Load teacher 2 photo preview
+  const teacher2PhotoPreview = document.getElementById('teacher2PhotoPreview');
+  teacher2PhotoPreview.innerHTML = '';
+  if (websiteData.teachers[1].photo) {
+    teacher2PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.teachers[1].photo}" alt="शिक्षक 2 फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-teacher-photo" data-index="1"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('teacher3Name').value = websiteData.teachers[2].name;
+  document.getElementById('teacher3Position').value = websiteData.teachers[2].position;
+  document.getElementById('teacher3Qualification').value = websiteData.teachers[2].qualification;
+  document.getElementById('teacher3Description').value = websiteData.teachers[2].description;
+  document.getElementById('teacher3Email').value = websiteData.teachers[2].email;
+  document.getElementById('teacher3PhotoUrl').value = websiteData.teachers[2].photo;
+  
+  // Load teacher 3 photo preview
+  const teacher3PhotoPreview = document.getElementById('teacher3PhotoPreview');
+  teacher3PhotoPreview.innerHTML = '';
+  if (websiteData.teachers[2].photo) {
+    teacher3PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.teachers[2].photo}" alt="शिक्षक 3 फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-teacher-photo" data-index="2"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Load testimonials data
+  document.getElementById('testimonial1Text').value = websiteData.testimonials[0].text;
+  document.getElementById('testimonial1Name').value = websiteData.testimonials[0].name;
+  document.getElementById('testimonial1Role').value = websiteData.testimonials[0].role;
+  document.getElementById('testimonial1PhotoUrl').value = websiteData.testimonials[0].photo;
+  
+  // Load testimonial 1 photo preview
+  const testimonial1PhotoPreview = document.getElementById('testimonial1PhotoPreview');
+  testimonial1PhotoPreview.innerHTML = '';
+  if (websiteData.testimonials[0].photo) {
+    testimonial1PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.testimonials[0].photo}" alt="टेस्टीमोनियल 1 फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-testimonial-photo" data-index="0"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('testimonial2Text').value = websiteData.testimonials[1].text;
+  document.getElementById('testimonial2Name').value = websiteData.testimonials[1].name;
+  document.getElementById('testimonial2Role').value = websiteData.testimonials[1].role;
+  document.getElementById('testimonial2PhotoUrl').value = websiteData.testimonials[1].photo;
+  
+  // Load testimonial 2 photo preview
+  const testimonial2PhotoPreview = document.getElementById('testimonial2PhotoPreview');
+  testimonial2PhotoPreview.innerHTML = '';
+  if (websiteData.testimonials[1].photo) {
+    testimonial2PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.testimonials[1].photo}" alt="टेस्टीमोनियल 2 फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-testimonial-photo" data-index="1"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Load luminaries data
+  document.getElementById('luminary1Quote').value = websiteData.luminaries[0].quote;
+  document.getElementById('luminary1PhotoUrl').value = websiteData.luminaries[0].photo;
+  document.getElementById('luminary1Facebook').value = websiteData.luminaries[0].socialLinks?.facebook || '';
+  document.getElementById('luminary1Twitter').value = websiteData.luminaries[0].socialLinks?.twitter || '';
+  document.getElementById('luminary1WhatsApp').value = websiteData.luminaries[0].socialLinks?.whatsapp || '';
+  document.getElementById('luminary1Instagram').value = websiteData.luminaries[0].socialLinks?.instagram || '';
+  
+  // Load luminary 1 photo preview
+  const luminary1PhotoPreview = document.getElementById('luminary1PhotoPreview');
+  luminary1PhotoPreview.innerHTML = '';
+  if (websiteData.luminaries[0].photo) {
+    luminary1PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.luminaries[0].photo}" alt="मुकेश चौहान फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-luminary-photo" data-index="0"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('luminary2Quote').value = websiteData.luminaries[1].quote;
+  document.getElementById('luminary2PhotoUrl').value = websiteData.luminaries[1].photo;
+  
+  // Load luminary 2 photo preview
+  const luminary2PhotoPreview = document.getElementById('luminary2PhotoPreview');
+  luminary2PhotoPreview.innerHTML = '';
+  if (websiteData.luminaries[1].photo) {
+    luminary2PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.luminaries[1].photo}" alt="स्वामी विवेकानंद फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-luminary-photo" data-index="1"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('luminary3Quote').value = websiteData.luminaries[2].quote;
+  document.getElementById('luminary3PhotoUrl').value = websiteData.luminaries[2].photo;
+  
+  // Load luminary 3 photo preview
+  const luminary3PhotoPreview = document.getElementById('luminary3PhotoPreview');
+  luminary3PhotoPreview.innerHTML = '';
+  if (websiteData.luminaries[2].photo) {
+    luminary3PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.luminaries[2].photo}" alt="सावित्रीबाई फुले फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-luminary-photo" data-index="2"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('luminary4Quote').value = websiteData.luminaries[3].quote;
+  document.getElementById('luminary4PhotoUrl').value = websiteData.luminaries[3].photo;
+  
+  // Load luminary 4 photo preview
+  const luminary4PhotoPreview = document.getElementById('luminary4PhotoPreview');
+  luminary4PhotoPreview.innerHTML = '';
+  if (websiteData.luminaries[3].photo) {
+    luminary4PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.luminaries[3].photo}" alt="नरेंद्र मोदी फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-luminary-photo" data-index="3"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  document.getElementById('luminary5Quote').value = websiteData.luminaries[4].quote;
+  document.getElementById('luminary5PhotoUrl').value = websiteData.luminaries[4].photo;
+  
+  // Load luminary 5 photo preview
+  const luminary5PhotoPreview = document.getElementById('luminary5PhotoPreview');
+  luminary5PhotoPreview.innerHTML = '';
+  if (websiteData.luminaries[4].photo) {
+    luminary5PhotoPreview.innerHTML = `
+      <div class="preview-item">
+        <img src="${websiteData.luminaries[4].photo}" alt="डॉ. कलाम फोटो">
+        <div class="preview-overlay">
+          <button class="preview-btn remove-luminary-photo" data-index="4"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Load contact data
+  document.getElementById('schoolAddress').value = websiteData.contact.address;
+  document.getElementById('schoolPhone').value = websiteData.contact.phone;
+  document.getElementById('schoolEmail').value = websiteData.contact.email;
+  document.getElementById('schoolTimings').value = websiteData.contact.timings;
+  document.getElementById('schoolMap').value = websiteData.contact.mapEmbed;
+}
+
+// Save header data
+function saveHeaderData() {
+  websiteData.schoolName = document.getElementById('schoolName').value;
+  websiteData.schoolLogo = document.getElementById('schoolLogo').value;
+  
+  // Update navigation links
+  const navLinks = [];
+  document.querySelectorAll('.nav-link-item').forEach(item => {
+    const text = item.querySelector('.nav-link-text').value;
+    const icon = item.querySelector('.nav-link-icon').value;
+    const href = item.querySelector('.nav-link-href').value;
+    
+    if (text && href) {
+      navLinks.push({ text, icon, href });
+    }
+  });
+  websiteData.navLinks = navLinks;
+  
+  saveWebsiteData();
+}
+
+// Save hero slider data
+function saveHeroData() {
+  websiteData.heroSlides[0] = {
+    image: document.getElementById('slide1Image').value,
+    title: document.getElementById('slide1Title').value,
+    description: document.getElementById('slide1Desc').value
+  };
+  
+  websiteData.heroSlides[1] = {
+    image: document.getElementById('slide2Image').value,
+    title: document.getElementById('slide2Title').value,
+    description: document.getElementById('slide2Desc').value
+  };
+  
+  websiteData.heroSlides[2] = {
+    image: document.getElementById('slide3Image').value,
+    title: document.getElementById('slide3Title').value,
+    description: document.getElementById('slide3Desc').value
+  };
+  
+  saveWebsiteData();
+}
+
+// Save about section data
+function saveAboutData() {
+  websiteData.aboutSection = {
+    vision: document.getElementById('visionText').value,
+    objective: document.getElementById('objectiveText').value,
+    mission: document.getElementById('missionText').value
+  };
+  
+  saveWebsiteData();
+}
+
+// Save achievements data
+function saveAchievementsData() {
+  websiteData.achievements = {
+    totalStudents: parseInt(document.getElementById('totalStudents').value) || 0,
+    excellentResults: parseInt(document.getElementById('excellentResults').value) || 0,
+    totalAwards: parseInt(document.getElementById('totalAwards').value) || 0
+  };
+  
+  saveWebsiteData();
+}
+
+// Save gallery data
+function saveGalleryData() {
+  // Save videos
+  websiteData.gallery.videos = [
+    { url: document.getElementById('video1Url').value, title: document.getElementById('video1Title').value },
+    { url: document.getElementById('video2Url').value, title: document.getElementById('video2Title').value },
+    { url: document.getElementById('video3Url').value, title: document.getElementById('video3Title').value }
+  ];
+  
+  saveWebsiteData();
+}
+
+// Save teachers data
+function saveTeachersData() {
+  websiteData.teachers = [
+    {
+      name: document.getElementById('teacher1Name').value,
+      position: document.getElementById('teacher1Position').value,
+      qualification: document.getElementById('teacher1Qualification').value,
+      description: document.getElementById('teacher1Description').value,
+      email: document.getElementById('teacher1Email').value,
+      photo: document.getElementById('teacher1PhotoUrl').value
+    },
+    {
+      name: document.getElementById('teacher2Name').value,
+      position: document.getElementById('teacher2Position').value,
+      qualification: document.getElementById('teacher2Qualification').value,
+      description: document.getElementById('teacher2Description').value,
+      email: document.getElementById('teacher2Email').value,
+      photo: document.getElementById('teacher2PhotoUrl').value
+    },
+    {
+      name: document.getElementById('teacher3Name').value,
+      position: document.getElementById('teacher3Position').value,
+      qualification: document.getElementById('teacher3Qualification').value,
+      description: document.getElementById('teacher3Description').value,
+      email: document.getElementById('teacher3Email').value,
+      photo: document.getElementById('teacher3PhotoUrl').value
+    }
+  ];
+  
+  saveWebsiteData();
+}
+
+// Save testimonials data
+function saveTestimonialsData() {
+  websiteData.testimonials = [
+    {
+      text: document.getElementById('testimonial1Text').value,
+      name: document.getElementById('testimonial1Name').value,
+      role: document.getElementById('testimonial1Role').value,
+      photo: document.getElementById('testimonial1PhotoUrl').value
+    },
+    {
+      text: document.getElementById('testimonial2Text').value,
+      name: document.getElementById('testimonial2Name').value,
+      role: document.getElementById('testimonial2Role').value,
+      photo: document.getElementById('testimonial2PhotoUrl').value
+    }
+  ];
+  
+  saveWebsiteData();
+}
+
+// Save luminaries data
+function saveLuminariesData() {
+  websiteData.luminaries = [
+    {
+      name: "प्रधानाध्यापक श्री मुकेश चौहान",
+      role: "प्रधानाध्यापक",
+      quote: document.getElementById('luminary1Quote').value,
+      photo: document.getElementById('luminary1PhotoUrl').value,
+      socialLinks: {
+        facebook: document.getElementById('luminary1Facebook').value,
+        twitter: document.getElementById('luminary1Twitter').value,
+        whatsapp: document.getElementById('luminary1WhatsApp').value,
+        instagram: document.getElementById('luminary1Instagram').value
+      }
+    },
+    {
+      name: "स्वामी विवेकानंद",
+      role: "संत-दार्शनिक",
+      quote: document.getElementById('luminary2Quote').value,
+      photo: document.getElementById('luminary2PhotoUrl').value
+    },
+    {
+      name: "सावित्रीबाई फुले",
+      role: "शिक्षा अग्रदूत",
+      quote: document.getElementById('luminary3Quote').value,
+      photo: document.getElementById('luminary3PhotoUrl').value
+    },
+    {
+      name: "श्री नरेंद्र मोदी",
+      role: "प्रधानमंत्री",
+      quote: document.getElementById('luminary4Quote').value,
+      photo: document.getElementById('luminary4PhotoUrl').value
+    },
+    {
+      name: "डॉ. ए.पी.जे. अब्दुल कलाम",
+      role: "मिसाइल मैन",
+      quote: document.getElementById('luminary5Quote').value,
+      photo: document.getElementById('luminary5PhotoUrl').value
+    }
+  ];
+  
+  saveWebsiteData();
+}
+
+// Save contact data
+function saveContactData() {
+  websiteData.contact = {
+    address: document.getElementById('schoolAddress').value,
+    phone: document.getElementById('schoolPhone').value,
+    email: document.getElementById('schoolEmail').value,
+    timings: document.getElementById('schoolTimings').value,
+    mapEmbed: document.getElementById('schoolMap').value
+  };
+  
+  saveWebsiteData();
+}
+
+// Add photo to gallery
+function addPhotoToGallery(url, caption) {
+  if (!url) {
+    showStatus('कृपया फोटो URL दर्ज करें!', 'error');
+    return;
+  }
+  
+  websiteData.gallery.photos.push({
+    url: url,
+    caption: caption || 'नई फोटो'
+  });
+  
+  saveWebsiteData();
+  loadDataToForms(); // Reload forms to show new photo
+}
+
+// Remove photo from gallery
+function removePhotoFromGallery(index) {
+  if (confirm('क्या आप वाकई इस फोटो को हटाना चाहते हैं?')) {
+    websiteData.gallery.photos.splice(index, 1);
+    saveWebsiteData();
+    loadDataToForms();
+  }
+}
+
+// Update teacher photo
+function updateTeacherPhoto(teacherIndex, photoUrl) {
+  if (!photoUrl) {
+    showStatus('कृपया फोटो URL दर्ज करें!', 'error');
+    return;
+  }
+  
+  websiteData.teachers[teacherIndex].photo = photoUrl;
+  saveWebsiteData();
+  loadDataToForms();
+}
+
+// Update testimonial photo
+function updateTestimonialPhoto(testimonialIndex, photoUrl) {
+  if (!photoUrl) {
+    showStatus('कृपया फोटो URL दर्ज करें!', 'error');
+    return;
+  }
+  
+  websiteData.testimonials[testimonialIndex].photo = photoUrl;
+  saveWebsiteData();
+  loadDataToForms();
+}
+
+// Update luminary photo
+function updateLuminaryPhoto(luminaryIndex, photoUrl) {
+  if (!photoUrl) {
+    showStatus('कृपया फोटो URL दर्ज करें!', 'error');
+    return;
+  }
+  
+  websiteData.luminaries[luminaryIndex].photo = photoUrl;
+  saveWebsiteData();
+  loadDataToForms();
+}
+
+// Add navigation link
+function addNavigationLink() {
+  const newLink = {
+    text: 'नया लिंक',
+    icon: 'fas fa-link',
+    href: '#'
+  };
+  
+  websiteData.navLinks.push(newLink);
+  loadDataToForms();
+}
+
+// Remove navigation link
+function removeNavigationLink(index) {
+  if (confirm('क्या आप वाकई इस लिंक को हटाना चाहते हैं?')) {
+    websiteData.navLinks.splice(index, 1);
+    loadDataToForms();
+  }
+}
+
+// ==================== EVENT LISTENERS ====================
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Check if user is already logged in
+  const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+  
+  if (isLoggedIn) {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'flex';
+    loadDataToForms();
+  }
+  
+  // Login button
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    // Simple authentication (in real application, use proper authentication)
+    if (username === 'admin' && password === 'admin123') {
+      localStorage.setItem('adminLoggedIn', 'true');
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'flex';
+      loadDataToForms();
+      showLoginMessage('लॉगिन सफल! एडमिन पैनल में आपका स्वागत है।', 'success');
+    } else {
+      showLoginMessage('गलत यूजरनेम या पासवर्ड!', 'error');
+    }
+  });
+  
+  // Logout button
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    localStorage.removeItem('adminLoggedIn');
+    document.getElementById('adminDashboard').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं।', 'success');
+  });
+  
+  // Navigation links
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const sectionId = this.getAttribute('href').substring(1);
+      showSection(sectionId);
+    });
+  });
+  
+  // Tab buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tabId = this.getAttribute('data-tab');
+      
+      // Remove active class from all tabs
+      this.parentElement.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Add active class to clicked tab
+      this.classList.add('active');
+      
+      // Hide all tab contents
+      this.closest('.edit-section').querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      // Show selected tab content
+      document.getElementById(tabId).classList.add('active');
+    });
+  });
+  
+  // Save buttons
+  document.getElementById('saveHeader').addEventListener('click', saveHeaderData);
+  document.getElementById('saveHero').addEventListener('click', saveHeroData);
+  document.getElementById('saveAbout').addEventListener('click', saveAboutData);
+  document.getElementById('saveAchievements').addEventListener('click', saveAchievementsData);
+  document.getElementById('saveGallery').addEventListener('click', saveGalleryData);
+  document.getElementById('saveTeachers').addEventListener('click', saveTeachersData);
+  document.getElementById('saveTestimonials').addEventListener('click', saveTestimonialsData);
+  document.getElementById('saveLuminaries').addEventListener('click', saveLuminariesData);
+  document.getElementById('saveContact').addEventListener('click', saveContactData);
+  
+  // Add navigation link button
+  document.getElementById('addNavLink').addEventListener('click', addNavigationLink);
+  
+  // Remove navigation link (event delegation)
+  document.getElementById('navLinksContainer').addEventListener('click', function(e) {
+    if (e.target.classList.contains('remove-nav-link')) {
+      const index = parseInt(e.target.getAttribute('data-index'));
+      removeNavigationLink(index);
+    }
+  });
+  
+  // Add photo from URL
+  document.getElementById('addPhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('photoUrl').value;
+    const caption = document.getElementById('photoCaption').value;
+    addPhotoToGallery(url, caption);
+    document.getElementById('photoUrl').value = '';
+    document.getElementById('photoCaption').value = '';
+  });
+  
+  // Upload photo from file
+  document.getElementById('uploadPhoto').addEventListener('click', function() {
+    document.getElementById('photoFile').click();
+  });
+  
+  document.getElementById('photoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const caption = document.getElementById('photoCaption').value || file.name;
+      const fakeUrl = `https://via.placeholder.com/800x600/2e86c1/ffffff?text=${encodeURIComponent(caption)}`;
+      addPhotoToGallery(fakeUrl, caption);
+      document.getElementById('photoCaption').value = '';
+    }
+  });
+  
+  // Remove photo (event delegation)
+  document.getElementById('photoPreview').addEventListener('click', function(e) {
+    if (e.target.closest('.remove-photo')) {
+      const index = parseInt(e.target.closest('.remove-photo').getAttribute('data-index'));
+      removePhotoFromGallery(index);
+    }
+  });
+  
+  // Teacher photo uploads
+  document.getElementById('addTeacher1PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('teacher1PhotoUrl').value;
+    updateTeacherPhoto(0, url);
+  });
+  
+  document.getElementById('uploadTeacher1Photo').addEventListener('click', function() {
+    document.getElementById('teacher1PhotoFile').click();
+  });
+  
+  document.getElementById('teacher1PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/2e86c1/ffffff?text=शिक्षक1`;
+      updateTeacherPhoto(0, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addTeacher2PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('teacher2PhotoUrl').value;
+    updateTeacherPhoto(1, url);
+  });
+  
+  document.getElementById('uploadTeacher2Photo').addEventListener('click', function() {
+    document.getElementById('teacher2PhotoFile').click();
+  });
+  
+  document.getElementById('teacher2PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/f39c12/ffffff?text=शिक्षक2`;
+      updateTeacherPhoto(1, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addTeacher3PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('teacher3PhotoUrl').value;
+    updateTeacherPhoto(2, url);
+  });
+  
+  document.getElementById('uploadTeacher3Photo').addEventListener('click', function() {
+    document.getElementById('teacher3PhotoFile').click();
+  });
+  
+  document.getElementById('teacher3PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/2ecc71/ffffff?text=शिक्षक3`;
+      updateTeacherPhoto(2, fakeUrl);
+    }
+  });
+  
+  // Testimonial photo uploads
+  document.getElementById('addTestimonial1PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('testimonial1PhotoUrl').value;
+    updateTestimonialPhoto(0, url);
+  });
+  
+  document.getElementById('uploadTestimonial1Photo').addEventListener('click', function() {
+    document.getElementById('testimonial1PhotoFile').click();
+  });
+  
+  document.getElementById('testimonial1PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/9b59b6/ffffff?text=अभिभावक1`;
+      updateTestimonialPhoto(0, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addTestimonial2PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('testimonial2PhotoUrl').value;
+    updateTestimonialPhoto(1, url);
+  });
+  
+  document.getElementById('uploadTestimonial2Photo').addEventListener('click', function() {
+    document.getElementById('testimonial2PhotoFile').click();
+  });
+  
+  document.getElementById('testimonial2PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/3498db/ffffff?text=अभिभावक2`;
+      updateTestimonialPhoto(1, fakeUrl);
+    }
+  });
+  
+  // Luminary photo uploads
+  document.getElementById('addLuminary1PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('luminary1PhotoUrl').value;
+    updateLuminaryPhoto(0, url);
+  });
+  
+  document.getElementById('uploadLuminary1Photo').addEventListener('click', function() {
+    document.getElementById('luminary1PhotoFile').click();
+  });
+  
+  document.getElementById('luminary1PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/2e86c1/ffffff?text=प्रधानाध्यापक`;
+      updateLuminaryPhoto(0, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addLuminary2PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('luminary2PhotoUrl').value;
+    updateLuminaryPhoto(1, url);
+  });
+  
+  document.getElementById('uploadLuminary2Photo').addEventListener('click', function() {
+    document.getElementById('luminary2PhotoFile').click();
+  });
+  
+  document.getElementById('luminary2PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/e74c3c/ffffff?text=स्वामी विवेकानंद`;
+      updateLuminaryPhoto(1, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addLuminary3PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('luminary3PhotoUrl').value;
+    updateLuminaryPhoto(2, url);
+  });
+  
+  document.getElementById('uploadLuminary3Photo').addEventListener('click', function() {
+    document.getElementById('luminary3PhotoFile').click();
+  });
+  
+  document.getElementById('luminary3PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/9b59b6/ffffff?text=सावित्रीबाई फुले`;
+      updateLuminaryPhoto(2, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addLuminary4PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('luminary4PhotoUrl').value;
+    updateLuminaryPhoto(3, url);
+  });
+  
+  document.getElementById('uploadLuminary4Photo').addEventListener('click', function() {
+    document.getElementById('luminary4PhotoFile').click();
+  });
+  
+  document.getElementById('luminary4PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/ff6b6b/ffffff?text=प्रधानमंत्री`;
+      updateLuminaryPhoto(3, fakeUrl);
+    }
+  });
+  
+  document.getElementById('addLuminary5PhotoUrl').addEventListener('click', function() {
+    const url = document.getElementById('luminary5PhotoUrl').value;
+    updateLuminaryPhoto(4, url);
+  });
+  
+  document.getElementById('uploadLuminary5Photo').addEventListener('click', function() {
+    document.getElementById('luminary5PhotoFile').click();
+  });
+  
+  document.getElementById('luminary5PhotoFile').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const fakeUrl = `https://via.placeholder.com/300x300/27ae60/ffffff?text=डॉ. कलाम`;
+      updateLuminaryPhoto(4, fakeUrl);
+    }
+  });
+  
+  // Remove teacher photo (event delegation)
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.remove-teacher-photo')) {
+      const index = parseInt(e.target.closest('.remove-teacher-photo').getAttribute('data-index'));
+      if (confirm('क्या आप वाकई इस शिक्षक फोटो को हटाना चाहते हैं?')) {
+        websiteData.teachers[index].photo = '';
+        saveWebsiteData();
+        loadDataToForms();
+      }
+    }
+    
+    if (e.target.closest('.remove-testimonial-photo')) {
+      const index = parseInt(e.target.closest('.remove-testimonial-photo').getAttribute('data-index'));
+      if (confirm('क्या आप वाकई इस टेस्टीमोनियल फोटो को हटाना चाहते हैं?')) {
+        websiteData.testimonials[index].photo = '';
+        saveWebsiteData();
+        loadDataToForms();
+      }
+    }
+    
+    if (e.target.closest('.remove-luminary-photo')) {
+      const index = parseInt(e.target.closest('.remove-luminary-photo').getAttribute('data-index'));
+      if (confirm('क्या आप वाकई इस विभूति फोटो को हटाना चाहते हैं?')) {
+        websiteData.luminaries[index].photo = '';
+        saveWebsiteData();
+        loadDataToForms();
+      }
+    }
+  });
+  
+  // Export data
+  document.getElementById('exportData').addEventListener('click', exportWebsiteData);
+  
+  // Import data
+  document.getElementById('importData').addEventListener('click', function() {
+    document.getElementById('importFile').click();
+  });
+  
+  document.getElementById('importFile').addEventListener('change', function(e) {
+    if (e.target.files[0]) {
+      importWebsiteData(e.target.files[0]);
+      e.target.value = ''; // Reset file input
+    }
+  });
+  
+  // Reset data
+  document.getElementById('resetData').addEventListener('click', resetWebsiteData);
+  
+  // View website button
+  document.getElementById('navWebsite').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.open('index.html', '_blank');
+  });
+  
+  // Allow Enter key to submit login form
+  document.getElementById('password').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      document.getElementById('loginBtn').click();
+    }
+  });
+});
+</script>
+</body>
+</html>
